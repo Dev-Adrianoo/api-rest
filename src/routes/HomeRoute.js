@@ -1,7 +1,8 @@
 import { Router } from "express";
-const router = Router();
+import homeControler from "../controllers/HomeController";
 
-router.get("/", (req, res) => {
-  res.send("aopa testando");
-});
-export default new router();
+const router = new Router();
+
+router.get("/", homeControler.index);
+
+export default router;

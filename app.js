@@ -1,8 +1,12 @@
+import dotenv from "dotenv";
+dotenv.config();
+
 import express from "express";
+import HomeRoute from "./src/routes/HomeRoute";
 
 class App {
   constructor() {
-    this.app = express;
+    this.app = express();
     this.middlewares();
     this.routes();
   }
@@ -12,7 +16,9 @@ class App {
     this.app.use(express.json());
   }
 
-  routes() {}
+  routes() {
+    this.app.use(HomeRoute);
+  }
 }
 
 export default new App().app;
